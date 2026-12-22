@@ -56,6 +56,14 @@ api_version = "2026-10"
   uri = "/webhooks/app/scopes_update"
   topics = [ "app/scopes_update" ]
 
+[network_access]
+# Required for apps with an app proxy (deploys without it are rejected since 2026-12-08).
+# Empty = the app's storefront code contacts no servers outside Shopify: the theme calls
+# /apps/company-staff on the store's own domain (app proxy, not listed) and gets JSON back.
+# /api/company-staff is admin-only (session token), so it doesn't count.
+# allowed_navigation_hosts is optional; the app links customers to no external site.
+allowed_sources = []
+
 [auth]
 redirect_urls = [ "https://bibs-staff-member-access-app.onrender.com/api/auth" ]
 
